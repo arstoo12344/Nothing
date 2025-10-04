@@ -1,0 +1,974 @@
+/* Responsive design for mobile and tablet */
+
+@font-face {
+    font-family: "dot";
+    src: url(Ndot-55-DoenNkNm.ttf);
+}
+
+/* Page 2 - mobile specific responsiveness (<=700px) */
+@media (max-width: 700px) {
+    .specs-text {
+        position: absolute !important;
+        left: 50% !important;
+        bottom: 2vh !important;
+        transform: translateX(-50%) !important;
+        font-size: clamp(22px, 7vw, 48px) !important;
+        text-align: center !important;
+        font-weight: 700 !important;
+        color: #fff !important;
+        letter-spacing: 1px !important;
+        width: 100vw !important;
+        display: block !important;
+        margin: 0 !important;
+        z-index: 1000 !important;
+    }
+    #main-content {
+        position: relative !important;
+    }
+    /* bring page2 slightly higher on phones so animations start earlier/visible */
+    #page2 {
+        position: relative;
+        min-height: 100vh; /* reduce vertical gap so content sits higher */
+        padding-top: 2vh; /* bring content closer to top */
+        padding-bottom: 6vh;
+        overflow: visible;
+        background-color: black;
+    }
+
+    /* IP53 text - keep it prominent but scaled for phones */
+        .ip53-text {
+            left: 50% !important;
+            top: 38% !important; /* move up so it appears earlier */
+            transform: translate(-50%, -50%) !important;
+            font-size: clamp(18px, 10vw, 72px) !important;
+            z-index: 10001 !important;
+            opacity: 0; /* GSAP will animate it in */
+            pointer-events: none;
+        }
+
+    /* Water splashes - smaller, partly off-canvas and positioned for mobile */
+    .water-splash {
+        position: absolute !important;
+        width: 160px !important;
+        height: auto !important;
+        opacity: 0.95 !important;
+        z-index: 5 !important;
+        will-change: transform, opacity;
+    }
+        #waterLeft {
+            left: -40vw !important; /* start off-screen to the left; gsap will bring it in */
+            top: 46% !important; /* slightly higher */
+            transform: translateX(0) !important;
+        }
+        #waterRight {
+            right: -40vw !important; /* start off-screen to the right */
+            top: 46% !important;
+            transform: translateX(0) !important;
+        }
+
+    /* Scroll image (phone on page2) - centered and slightly larger on phones */
+        .scroll-img {
+            left: 50% !important;
+            top: 58% !important; /* slightly higher so it rises into view earlier */
+            transform: translate(-50%, 0) !important;
+            width: 260px !important;
+            z-index: 8 !important;
+        }
+
+    /* Reduce GSAP initial forced offsets visually by ensuring the elements start closer */
+    .scroll-img, #waterLeft, #waterRight { visibility: visible !important; }
+}
+
+@font-face {
+    font-family: "left";
+    src: url(korataki-rg-3cf0d889-B6eTgmP5.ttf);
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: white;}
+
+body, html{
+    height: 100%;
+    width: 100%;
+    color: white;
+}
+
+@media (max-width: 700px) {
+
+.phone-title {
+    
+
+    font-family: "left", sans-serif;
+    font-size: 6.6vw !important;
+    font-weight: 300;
+     color: #a0a0a0;
+    margin: 0;
+    line-height: 7.2vw;
+    letter-spacing: 0.1vw;
+}
+
+    .menu{
+    position: absolute;
+    top: 1vh;
+    left: 88vw;
+    display: inline !important;
+    z-index: 6;
+    cursor: pointer;
+    font-size: 7.4vw;
+    color: white;
+    transition: all 0.3s ease;
+}
+    
+.search-box{
+    position: absolute;
+    top: 4vh;
+    left: 40vw;
+    display: none;
+    width: 14vw;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    
+    /* Search box animation - slide down with NOTHING text */
+    opacity: 0;
+    animation: slideDownFromTop 1s ease-out 0.2s forwards;
+}
+      .search-text {
+        font-size: 3vw;
+        left: 50%;
+        top: 2vh;
+        transform: translateX(-50%);
+        position: static;
+        margin-bottom: 2vh;
+        display: none;
+    }
+
+    .left{
+    display: flex;
+    gap: 1.3vw;
+    position: absolute;
+    top: 5vh;
+    left: 76.5vw;
+    display: none !important;
+    
+    /* Navigation buttons animation - slide down with NOTHING text */
+    opacity: 0;
+    animation: slideDownFromTop 1s ease-out 0.2s forwards;
+}
+
+
+    .svg1{
+
+    
+   position: absolute;
+    width: 50%;
+   
+    top: 2vh;
+    
+    z-index: 6;
+    
+    cursor: pointer;
+    transition: all 0.3s ease;
+    
+    /* SVG logo animation - slide down with NOTHING text */
+    opacity: 0;
+    animation: slideDownFromTop 1s ease-out 0.2s forwards;
+}
+
+    .nothing{
+        font-size: 4vw !important;
+        top: 2.4vh !important;
+        left: 7% !important;
+        
+    }
+
+  
+}
+
+/* Loading Screen Styles */
+#loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    animation: hideLoader 0.5s ease-out 6s forwards;
+}
+
+
+
+.menu{
+    position: absolute;
+    top: 1vh;
+    left: 88vw;
+    display: none;
+    z-index: 6;
+    cursor: pointer;
+    font-size: 7.4vw;
+    color: white;
+    transition: all 0.3s ease;
+}
+/* Hover effect for second phone - More Movement */
+#p2 img:hover {
+    transform: translate(-25%, -42%) rotate(18deg) scale(1.06);
+    filter: brightness(1.12) contrast(1.03) drop-shadow(0 10px 25px rgba(255,255,255,0.2));
+}
+
+.loading-text {
+    position: absolute;
+    font-family: "left", sans-serif;
+    font-size: 4vw;
+    font-weight: 300;
+    color: #e0e0e0;
+    opacity: 0;
+    text-align: center;
+    letter-spacing: 0.1vw;
+}
+
+#pure-instinct-loader {
+    animation: fadeInOut 2s ease-in-out 0.5s forwards;
+}
+
+#brilliant-loader {
+    animation: fadeInOut 1.5s ease-in-out 2.5s forwards;
+}
+
+#welcome-loader {
+    animation: fadeInOut 1.5s ease-in-out 4s forwards;
+}
+
+@keyframes fadeInOut {
+    0% { opacity: 0; transform: translateY(30px); }
+    20% { opacity: 1; transform: translateY(0); }
+    80% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-30px); }
+}
+
+@keyframes hideLoader {
+    from { opacity: 1; }
+    to { opacity: 0; display: none; }
+}
+
+/* Show main content after loading */
+#main-content {
+    animation: showMainContent 0.5s ease-out 6s forwards;
+}
+/* Phone image scroll animation styles */
+/* Only scroll animation, no hover/size/color change */
+.scroll-img {
+    position: absolute;
+    left: -20vw;
+    bottom: -20vh;
+    width: 220px;
+    transform: rotate(-30deg) scale(0.7);
+    z-index: 10;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18), 0 1.5px 8px rgba(0,0,0,0.12);
+    transition: all 1.2s cubic-bezier(0.77,0,0.175,1);
+}
+#page2 {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@keyframes showMainContent {
+    from { display: none; opacity: 0; }
+    to { display: block; opacity: 1; }
+}
+
+
+#main{
+    height: 100%;
+    width: 100%;
+    background-color: black;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.svg1{
+
+    padding: 2%;
+    width: 20vw;
+   
+    z-index: 6;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1005vw;
+    
+    /* SVG logo animation - slide down with NOTHING text */
+    opacity: 0;
+    animation: slideDownFromTop 1s ease-out 0.2s forwards;
+}
+
+/* NOTHING logo hover effect */
+.svg1:hover {
+    transform: scale(1.08);
+    filter: brightness(1.2) drop-shadow(0 0 15px rgba(255,255,255,0.3));
+}
+
+.nothing{
+    font-family: "dot";
+    font-size: 2.8vw;
+    font-weight: 100;
+    position: absolute;
+    top: 5.6vh;
+    left: 4.4vw;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    
+    /* NOTHING text animation - slide down from top */
+    opacity: 0;
+    animation: slideDownFromTop 1s ease-out 0.2s forwards;
+}
+
+/* NOTHING text hover effect */
+.nothing:hover {
+    transform: scale(1.05);
+    text-shadow: 0 0 20px rgba(255,255,255,0.5);
+    letter-spacing: 0.1vw;
+}
+
+@keyframes slideDownFromTop {
+    from {
+        opacity: 0;
+        transform: translateY(-100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInSmooth {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}/* Hero title styling - positioned like in image */
+.hero-title {
+    position: absolute;
+    left: 4vw;
+    top: 49vh;
+    z-index: 6;
+     color: #a0a0a0;
+     
+    /* Hero title animation - fade in after phones */
+    opacity: 0;
+    animation: fadeInSmooth 1s ease-out 5s forwards;
+}
+
+.phone-title {
+    font-family: "left", sans-serif;
+    font-size: 2.6vw;
+    font-weight: 300;
+     color: #a0a0a0;
+    margin: 0;
+    line-height: 1.2v;
+    letter-spacing: 0.1vw;
+}
+
+.phone-number {
+    color: #a0a0a0;
+    font-size: 0.8em;
+}
+
+
+
+/* Bottom specs text */
+.specs-text {
+    position: absolute;
+    left: 5vw;
+    bottom: 23vh;
+    font-family: dot;
+    font-size: 1.0vw;
+    color: #808080;
+    font-weight: 300;
+    letter-spacing: 0.05vw;
+    z-index: 6;
+    
+    /* Specs text animation - fade in after hero title */
+    opacity: 0;
+    animation: fadeInSmooth 1s ease-out 6.2s forwards;
+}
+
+/* exact line art placement */
+.line-top-left{
+    position: absolute;
+    top: 14vh;
+    left: 16vw;
+    width: 30vw;
+    height: 12vh;
+    pointer-events: none;
+}
+
+.line-mid{
+    position: absolute;
+    top: 21.5vh;
+    left: 35vw;
+    width: 40vw;
+    height: 20vh;
+    transform: scaleX(1.02);
+    pointer-events: none;
+}
+
+
+
+.search-box{
+    position: absolute;
+    top: 4vh;
+    left: 40vw;
+    width: 14vw;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    
+    /* Search box animation - slide down with NOTHING text */
+    opacity: 0;
+    animation: slideDownFromTop 1s ease-out 0.2s forwards;
+}
+
+/* Search box hover effect - Simple */
+.search-box:hover {
+    transform: scale(1.02);
+    filter: brightness(1.05) drop-shadow(0 2px 8px rgba(255,255,255,0.08));
+}
+
+.search-box:hover + .search-text {
+    color: #ffffff;
+    text-shadow: 0 0 6px rgba(255,255,255,0.3);
+}
+
+.search-text{
+    position: absolute;
+    top: 5.5%;
+    left: 42%;
+    font-weight: 300;
+    font-size: 0.9vw;
+    color: grey;
+    
+    /* Search text animation - slide down with NOTHING text */
+    opacity: 0;
+    animation: slideDownFromTop 1s ease-out 0.2s forwards;
+}
+
+.left{
+    display: flex;
+    gap: 1.3vw;
+    position: absolute;
+    top: 5vh;
+    left: 76.5vw;
+    
+    /* Navigation buttons animation - slide down with NOTHING text */
+    opacity: 0;
+    animation: slideDownFromTop 1s ease-out 0.2s forwards;
+}
+
+.box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+}
+
+/* Hover effects for navigation boxes */
+.box:hover {
+    transform: translateY(-3px) scale(1.03);
+    filter: brightness(1.15) drop-shadow(0 6px 15px rgba(255,255,255,0.15));
+    animation: navBoxHover 0.4s ease-out;
+}
+
+@keyframes navBoxHover {
+    0% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-5px) scale(1.05); }
+    100% { transform: translateY(-3px) scale(1.03); }
+}
+
+.box:hover .l-img {
+    filter: brightness(1.25) saturate(1.1);
+    transform: scale(1.06);
+}
+
+.box:hover .box-text {
+    color: #ffffff;
+    text-shadow: 0 0 8px rgba(255,255,255,0.4);
+}
+
+.l-img{
+    width: 6.4vw;
+    font-weight: 300;
+    transition: all 0.3s ease;
+    filter: brightness(0.9);
+}
+
+.box-text {
+    position: absolute;
+    font-family: "left", sans-serif;
+    font-size: 0.6vw;
+    font-weight: 200;
+    color: white;
+    text-align: center;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+/* Circuits SVG styling */
+.circuits{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2; /* behind UI */
+    pointer-events: none;
+    mix-blend-mode: screen;
+}
+
+.circuits path{ vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 12px rgba(255,255,255,0.14)); }
+
+
+
+
+
+
+
+
+
+#p1 img{
+    
+    height: auto;
+    position: absolute;
+    width: 15vw;
+    top: 50%;
+    left: 66vw;
+    transform: translate(-40%, -50%) rotate(-27deg);
+    z-index: 3;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    
+    /* First phone animation - slide from bottom corner first */
+    opacity: 0;
+    animation: slideInFromBottomFirst 1.2s ease-out 2s forwards;
+}
+
+/* Hover effect for first phone - Enhanced Movement */
+#p1 img:hover {
+    transform: translate(-45%, -55%) rotate(-35deg) scale(1.12);
+    filter: brightness(1.15) contrast(1.05) drop-shadow(0 10px 25px rgba(255,255,255,0.25));
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+
+
+
+@keyframes slideInFromBottomFirst {
+    from {
+        opacity: 0;
+        transform: translate(150%, 150%) rotate(-27deg) scale(0.6);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-40%, -50%) rotate(-27deg) scale(1);
+    }
+}
+
+#p2 img{
+    
+    height: auto;
+    position: absolute;
+    width: 15vw;
+    top: 50%;
+    left: 70vw;
+    transform: translate(-40%, -50%) rotate(-27deg);
+    z-index: 3;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    
+    /* Second phone animation - slide from bottom corner after first */
+    opacity: 0;
+    animation: slideInFromBottomSecond 1.2s ease-out 3.4s forwards;
+}
+
+/* Hover effect for second phone - Enhanced Movement */
+#p2 img:hover {
+    transform: translate(-30%, -55%) rotate(30deg) scale(1.12);
+    filter: brightness(1.15) contrast(1.05) drop-shadow(0 10px 25px rgba(255,255,255,0.25));
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@keyframes slideInFromBottomSecond {
+    from {
+        opacity: 0;
+        transform: translate(200%, 200%) rotate(-27deg) scale(0.6);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-40%, -50%) rotate(-27deg) scale(1);
+    }
+}
+
+/* Mobile-specific entrance keyframes: end position matches mobile centering and slightly larger */
+@keyframes slideInFromBottomFirstMobile {
+    from {
+        opacity: 0;
+        transform: translate(150%, 150%) rotate(-27deg) scale(0.6);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) rotate(-10deg) scale(1.06);
+    }
+}
+
+@keyframes slideInFromBottomSecondMobile {
+    from {
+        opacity: 0;
+        transform: translate(200%, 200%) rotate(-27deg) scale(0.6);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) rotate(10deg) scale(1.06);
+    }
+}
+
+
+
+
+/*page2*/
+
+/* Page 2 styling */
+#page2 {
+  height: 100vh;
+  background-color: black;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Remove duplicate and conflicting styles for .scroll-img */
+/* ...existing code... */
+
+
+
+
+
+
+
+
+
+
+
+/* responsive hide on small screens */
+@media (max-width: 700px){ .circuits{ display: none; } }
+
+/* Media query for laptops */
+@media screen and (min-width: 1024px) and (max-width: 2500px) {
+ 
+
+  .search-box{
+    position: absolute;
+    top: 5vh;
+    left: 30vw;
+    width: 22vw;
+}
+
+.search-text{
+    position: absolute;
+    top: 7.4vh;
+    left: 35vw;
+    font-weight: 300;
+    font-size: 1.5vw;
+    color: grey;
+    
+   
+    
+}
+
+.left{
+    display: flex;
+    gap: 1.3vw;
+    position: absolute;
+    top: 4vh;
+    left: 61.5vw;
+    
+}
+
+
+.l-img{
+    width: 11vw;
+    font-weight: 300;
+
+}
+
+.box-text {
+    position: absolute;
+    font-family: "left", sans-serif;
+    font-size: 1.1vw;
+    font-weight: 200;
+    color: white;
+    text-align: center;
+    top: 50%;
+    left: 47%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+  /* laptop adjustments for lines */
+  .line-top-left{
+    top: 2.6vh;
+    left: 1.6vw;
+    width: 22vw;
+    height: 8vh;
+  }
+  .line-mid{
+    top: 18vh;
+    left: 22vw;
+    width: 42vw;
+    height: 18vh;
+  }
+
+   .specs-text {
+    position: absolute;
+    left: 5vw;
+    bottom: 23vh;
+    font-family: dot;
+    font-size: 1.6vw;
+    color: #808080;
+    font-weight: 300;
+    letter-spacing: 0.05vw;
+    z-index: 6;
+}
+
+
+#p1 img{
+    
+    height: auto;
+    position: absolute;
+    width: 15vw;
+    top: 50%;
+    left: 66vw;
+    transform: translate(-40%, -50%) rotate(-27deg);
+    z-index: 3;
+    pointer-events: none;
+}
+
+
+#p2 img{
+
+    height: auto;
+    position: absolute;
+    width: 15vw;
+    top: 50%;
+    left: 72vw;
+    transform: translate(-40%, -50%) rotate(-27deg);
+    z-index: 3;
+    pointer-events: none;
+}
+
+}
+
+/* Water drops effect inside IP53 text using background-clip */
+.ip53-text {
+        position: absolute;
+        left: 50%;
+       top: 16vh !important; /* adjusted to center above phone image */
+        transform: translate(-50%, -50%) translateZ(0);
+        font-size: clamp(18px, 3.2vw, 180px); /* allow much larger max so text can be bigger than phone */
+        font-weight: 700;
+        color: transparent;
+        padding: 0.25em 0.6em;
+        border-radius: 0.6em;
+        background: url('10628409-water-droplets-on-a-metal-surface.jpg') center/cover no-repeat;
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: none;
+        letter-spacing: 0.12em;
+        opacity: 0;
+        z-index: 9999; /* bring text above phone image so it's visible */
+        pointer-events: none;
+        transition: opacity 0.6s cubic-bezier(0.22,0.9,0.35,1), transform 0.6s cubic-bezier(0.22,0.9,0.35,1);
+        -webkit-text-stroke: 0.6px rgba(0,0,0,0.25); /* subtle stroke to improve legibility */
+        filter: drop-shadow(0 6px 18px rgba(0,0,0,0.45));
+        backface-visibility: hidden;
+        will-change: transform, opacity;
+}
+
+.scroll-img {
+    z-index: 8; /* lower than text so text can appear above */
+    transition: transform 0.6s cubic-bezier(0.22,0.9,0.35,1), opacity 0.6s ease;
+    will-change: transform, opacity;
+    transform: translateZ(0); /* create its own layer but keep stacking lower */
+    -webkit-transform: translateZ(0); /* vendor-prefixed for older browsers */
+}
+
+/* Responsive adjustments for page2 phone and text */
+@media (max-width: 1024px) {
+    .ip53-text {
+        left: 50% !important;
+    top: 48vh !important;
+        transform: translate(-50%, -50%) !important;
+    font-size: clamp(56px, 18vw, 220px) !important;
+        z-index: 10001 !important;
+        opacity: 0; /* GSAP will animate it in */
+        pointer-events: none;
+        margin-bottom: 0 !important;
+        text-align: center !important;
+    }
+    .scroll-img { width: 220px; }
+}
+
+/* Ensure .svg1 grows on small screens and override later cascade rules */
+@media (max-width: 700px) {
+    .svg1{
+        /* make the SVG much larger on mobile */
+        width: 29vw !important;
+        left: 15% !important;
+        top: 0.8vh !important;
+        transform: translateX(-50%) !important;
+        padding: 2% !important;
+        opacity: 1 !important; /* ensure visible if previously hidden */
+        z-index: 9999 !important;
+    }
+}
+
+/* Center and lower the hero title on small screens so it's top-center but a little lower */
+@media (max-width: 700px) {
+    .hero-title{
+        position: absolute;
+        left: 50% !important;
+        top: 10vh !important; /* moved to top-center on mobile */
+        transform: translateX(-50%);
+        text-align: center;
+         ;
+        z-index: 9999;
+        width: 90vw; /* limit width so text wraps nicely */
+        opacity: 1; /* keep visible when shown */
+        /* Remove transform animation on mobile so horizontal centering is preserved */
+        animation: none !important;
+        transition: opacity 0.6s ease-out;
+    }
+    .phone-title{ font-size: 5.5vw !important; line-height: 1.5; }
+}
+
+/* Apply mobile entrance animation to phone images so they arrive slightly earlier and end larger */
+@media (max-width: 700px) {
+    .ip53-text {
+        left: 50% !important;
+        top: 40vh !important;
+        transform: translate(-50%, 0) !important;
+        font-size: clamp(56px, 18vw, 220px) !important;
+        z-index: 20000 !important;
+        opacity: 0; /* GSAP will animate it in */
+        pointer-events: none;
+        margin-bottom: 0 !important;
+        text-align: center !important;
+        width: 100vw !important;
+        max-width: 100vw !important;
+        box-sizing: border-box !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+    }
+
+.snap{
+ position: absolute;
+    font-family: "dot", sans-serif;
+    font-size: 5.7vw !important;
+    left: 22%;
+    top: 190vw !important;
+    display: inline-block !important;
+   
+
+    /* Snap text animation - fade in after specs text */
+  
+    animation: fadeInSmooth 1s ease-out 7.4s forwards;
+
+}
+
+
+
+
+
+
+
+    #waterLeft {
+        position: absolute !important;
+        left: -80vw !important;
+        top: 12vh !important;
+        width: 240px !important;
+        height: auto !important;
+        z-index: 20001 !important;
+        opacity: 0.98 !important;
+        transform: translateY(0) !important;
+    }
+    #waterRight {
+        position: absolute !important;
+        right: -80vw !important;
+        top: 12vh !important;
+        width: 240px !important;
+        height: auto !important;
+        z-index: 20001 !important;
+        opacity: 0.98 !important;
+        transform: translateY(0) !important;
+    }
+    #p1 img{
+        width: 48vw !important;
+        left: 50% !important;
+        top: 30vh !important; /* moved up closer to IP53 text */
+        transform: translateX(-50%) rotate(-10deg) !important;
+        animation: slideInFromBottomFirstMobile 1.1s ease-out 1.2s forwards !important;
+        z-index: 7 !important;
+    }
+    #p2 img{
+        width: 48vw !important;
+        left: 40% !important;
+        top: 34.5vh !important; /* moved up closer to IP53 text */
+        transform: translateX(-50%) rotate(10deg) !important;
+        animation: slideInFromBottomSecondMobile 1.1s ease-out 1.6s forwards !important;
+        z-index: 6 !important;
+    }
+
+    .scroll-img {
+        top: 50vh !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        width: 320px !important;
+        z-index: 10000 !important;
+    }
+}
+
+
+.snap{
+ position: absolute;
+    font-family: "dot", sans-serif;
+    font-size: 5.7vw !important;
+    left: 22%;
+    top: 190vw !important;
+    display: none;
+   
+
+    /* Snap text animation - fade in after specs text */
+  
+    animation: fadeInSmooth 1s ease-out 7.4s forwards;
+
+}
+

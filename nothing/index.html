@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>    <!-- Remix Icon CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="water-splash.css">
+    <title>Made By Arastoo</title>
+</head>
+<body>
+
+    <div id="main">
+
+        <div class="menu">
+
+            <i class="ri-menu-2-line"></i>
+
+        </div>
+
+        <!-- Loading Screen Animation -->
+        <div id="loading-screen">
+            <div class="loading-text" id="pure-instinct-loader">PURE INSTINCT</div>
+            <div class="loading-text" id="brilliant-loader">Brilliant</div>
+            <div class="loading-text" id="welcome-loader">Welcome to Nothing</div>
+        </div>
+
+        <!-- Main Content (hidden initially) -->
+        <div id="main-content" style="display: none;">
+
+        <!-- Single-line circuit SVG (behind UI) -->
+        <svg class="circuits" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+                <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="6" result="blur" />
+                    <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                </filter>
+            </defs>
+
+            <!-- Lines starting from just under the NOTHING logo (small gap) -->
+            <g transform="translate(-5,71)">
+
+            <!-- Main top line starting slightly under NOTHING logo -->
+            <path d="M300 95 L360 95 L520 165" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="square" stroke-linejoin="miter" filter="url(#glow)" />
+
+            <!-- Main horizontal run (top) -->
+            <path d="M520 165 L640 165 L760 165 L920 165" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="butt" filter="url(#glow)" />
+
+            <!-- Second angled section going down toward phone -->
+            <path d="M920 165 L1080 245" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="square" filter="url(#glow)" />
+
+            <!-- Right horizontal band behind phone -->
+            <path d="M1080 245 L1590 245" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="square" filter="url(#glow)" />
+
+            <!-- Thin parallel stepped path under the main center run to match image -->
+            <path d="M570 169 L680 240 L700 229 L960 225 L1080 300 L1590 299" stroke="#ffffff" stroke-width="2.6" fill="none" stroke-linecap="butt" opacity="0.95" filter="url(#glow)" />
+
+            <!-- Lower horizontal band with angled sections moved down (fixed start X) -->
+            <path d="M10 610 L680 620 L860 550 L1290 540 L1580 540" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="square" stroke-linejoin="miter" filter="url(#glow)" />
+
+        
+           
+
+            </g>
+        </svg>
+
+        
+
+        <img class="svg1" src="Group5.svg" class="svg 1 [20vw] absolute logo top[2vh] left-7">
+        <h1 class="nothing ">NOTHING</h1>
+
+        <!-- Hero title text like in image -->
+        <div class="hero-title">
+            <h1 class="phone-title">NOTHING PHONE <span class="phone-number">(1)</span></h1>
+            <h2 class="phone-title">PURE INSTINCT</h2>
+        </div>
+
+   
+         
+
+         <img class="search-box" src="Group4.png" alt="">
+
+        <h3 class="search-text">Search Here...</h3>
+
+           
+
+        <div class="left">
+            
+            <div class="box">
+                <img class="l-img" src="Group 1.svg" alt="">
+                <span class="box-text">Store</span>
+            </div>
+            
+            <div class="box">
+                <img class="l-img" src="Group 1.svg" alt="">
+                <span class="box-text">Support</span>
+            </div>
+            
+            <div class="box">
+                <img class="l-img" src="Group 1.svg" alt="">
+                <span class="box-text">Community</span>
+            </div>
+            
+        </div>
+         
+
+        <div id="p1">
+            <img src="Rectangle 41.png" alt="">
+        </div>
+          <div id="p2">
+            <img src="BA_ABR_300_1001.png" alt="">
+        </div>
+            <div class="specs-text">SNAPDRAGON 778G+ | 50 MP Dual Camera</div>
+
+            <div class="snap"></div>
+
+            <div class="snap">SNAPDRAGON 778G+
+                <br>
+                 50 MP Dual Camera
+             </div>
+
+        </div> <!-- End main-content -->
+ 
+        
+        
+    </div>
+
+    
+        <div id="page2" style="position:relative;">
+            <!-- Water splash images for scroll animation -->
+            <img src="water.png" alt="Water Splash Left" class="water-splash water-left" id="waterLeft">
+            <img src="water.png" alt="Water Splash Right" class="water-splash water-right" id="waterRight">
+            <img src="Rectangle 41.png" alt="" class="scroll-img">
+            <div class="ip53-text" id="ip53Text">IP53</div>
+    <img src="water.png" id="waterBottomLeft" alt="Water Splash Bottom Left" />
+        </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script>
+
+  
+                // Show main content and hide loading screen after animations
+                // Disable scrolling while loading screen is visible
+                document.body.style.overflow = 'hidden';
+                setTimeout(() => {
+                    document.getElementById('loading-screen').style.display = 'none';
+                    document.getElementById('main-content').style.display = 'block';
+                    document.body.style.overflow = 'auto'; // Restore scrolling
+                }, 6000);
+
+                // GSAP scroll animation for phone image and text on page 2
+                window.addEventListener('DOMContentLoaded', function() {
+                    gsap.registerPlugin(ScrollTrigger);
+
+                    // Initial states (off-screen / subtle) with mobile-aware values
+                    const isMobile = window.innerWidth <= 700;
+                    if (!isMobile) {
+                        gsap.set('.scroll-img', {
+                            position: 'absolute',
+                            left: '-40vw',
+                            bottom: '-30vh',
+                            rotate: -45,
+                            scale: 1.7,
+                            opacity: 0.2,
+                            width: '280px',
+                            transformOrigin: '50% 50%'
+                        });
+                        gsap.set('#ip53Text', {
+                            opacity: 0,
+                            y: 60,
+                            scale: 2,
+                            transformOrigin: '50% 50%'
+                        });
+                        // Initial states for water splashes
+                        gsap.set('#waterLeft', {
+                            left: '-60vw',
+                            opacity: 0.85,
+                            scale: 1,
+                            zIndex: 5,
+                        });
+                        gsap.set('#waterRight', {
+                            right: '-60vw',
+                            opacity: 0.85,
+                            scale: 1,
+                            zIndex: 5,
+                        });
+                    } else {
+                        // mobile-friendly initial states (start a bit closer and slightly larger)
+                        gsap.set('.scroll-img', {
+                            position: 'absolute',
+                            left: '-30vw',
+                            bottom: '-20vh',
+                            rotate: -30,
+                            scale: 1.9,
+                            opacity: 0.25,
+                            width: '320px',
+                            transformOrigin: '50% 50%'
+                        });
+                        gsap.set('#ip53Text', {
+                            opacity: 0,
+                            y: 40,
+                            scale: 1.6,
+                            transformOrigin: '50% 50%'
+                        });
+                        gsap.set('#waterLeft', {
+                            left: '-40vw',
+                            opacity: 0.9,
+                            scale: 1.15,
+                            zIndex: 5,
+                        });
+                        gsap.set('#waterRight', {
+                            right: '-40vw',
+                            opacity: 0.9,
+                            scale: 1.15,
+                            zIndex: 5,
+                        });
+                    }
+
+                    // Timeline synced to one ScrollTrigger so both animate together and reverse on scroll back
+                    const triggerStart = isMobile ? 'top 90%' : 'top 95%';
+                    const triggerEnd = isMobile ? 'top 5%' : 'top 10%';
+                    const tl = gsap.timeline({
+                        scrollTrigger: {
+                            trigger: '#page2',
+                            start: triggerStart,
+                            end: triggerEnd,
+                            scrub: 1.2, // extra smoothing for scroll
+                            // markers: true, // uncomment for debugging
+                        }
+                    });
+
+                    // Phone rises, straightens and grows (use unitless scale for responsiveness)
+                    if (!isMobile) {
+                        tl.to('.scroll-img', {
+                            left: '50%',
+                            bottom: '40%',
+                            x: '-50%',
+                            y: '50%',
+                            rotate: 0,
+                            scale: 1.6, // noticeably larger but unitless so it scales on all viewports
+                            opacity: 1,
+                            ease: 'power4.inOut'
+                        }, 0);
+                    } else {
+                        // Make the mobile animation end larger and a touch more forward
+                        tl.to('.scroll-img', {
+                            left: '50%',
+                            bottom: '52%',
+                            x: '-50%',
+                            y: '48%',
+                            rotate: 0,
+                            scale: 1.9,
+                            opacity: 1,
+                            ease: 'power4.inOut'
+                        }, 0);
+                    }
+                    // Water splashes animate from left/right to center
+                    // Use different distances and scales on mobile so the effect remains big
+                    if (!isMobile) {
+                        tl.to('#waterLeft', {
+                            left: '50%',
+                            x: '-90%',
+                            opacity: 1,
+                            scale: 2.5,
+                            zIndex: 5,
+                            ease: 'power1.out'
+                        }, 0);
+                        tl.to('#waterRight', {
+                            left: '50%',
+                            x: '90%',
+                            opacity: 1,
+                            scale: 2.5,
+                            zIndex: 5,
+                            ease: 'power1.out'
+                        }, 0);
+                    } else {
+                        tl.to('#waterLeft', {
+                            left: '50%',
+                            x: '-70%',
+                            scale: 3.0,
+                            opacity: 1,
+                            zIndex: 5,
+                            ease: 'power1.out'
+                        }, 0);
+                        tl.to('#waterRight', {
+                            left: '50%',
+                            x: '70%',
+                            scale: 3.0,
+                            opacity: 1,
+                            zIndex: 5,
+                            ease: 'power1.out'
+                        }, 0);
+                    }
+
+                    // IP53 text appears and scales up together with the phone
+                    // CSS clamps font-size so we only animate opacity/position and a modest scale here
+                    tl.to('#ip53Text', {
+                        opacity: 1,
+                        y: 0,
+                        scale: 1.15,
+                        ease: 'expo.inOut'
+                    }, 0);
+
+                    // Optional small bounce at the end for polish (will reverse too)
+                    tl.to('.scroll-img', { scale: 1.55, duration: 0.4, ease: 'sine.out' }, '>-0.05');
+                    tl.to('#ip53Text', { scale: 1.12, duration: 0.4, ease: 'sine.out' }, '<');
+                });
+
+                // Floating/dance tween for IP53 text while in view
+                window.addEventListener('DOMContentLoaded', function() {
+                    const ipTween = gsap.to('#ip53Text', {
+                        y: '-=8',
+                        rotation: 0.6,
+                        duration: 0.9,
+                        ease: 'sine.inOut',
+                        yoyo: true,
+                        repeat: -1,
+                        paused: true,
+                    });
+
+                    ScrollTrigger.create({
+                        trigger: '#page2',
+                        start: 'top 80%',
+                        end: 'top 30%',
+                        onEnter: () => { gsap.to('#ip53Text', { opacity: 1, duration: 0.5, ease: 'power1.out' }); ipTween.play(); },
+                        onEnterBack: () => { gsap.to('#ip53Text', { opacity: 1, duration: 0.4, ease: 'power1.out' }); ipTween.play(); },
+                        // When leaving the section we pause the bob but keep the text visible (do not fade out)
+                        onLeave: () => { ipTween.pause(); },
+                        onLeaveBack: () => { ipTween.pause(); },
+                    });
+                });
+
+                // Additional scroll-driven scale so the IP53 text keeps growing as the user scrolls further
+                window.addEventListener('DOMContentLoaded', function() {
+                    gsap.to('#ip53Text', {
+                        scrollTrigger: {
+                            trigger: '#page2',
+                            start: 'top 85%',
+                            end: 'bottom 10%',
+                            scrub: true,
+                        },
+                        scale: 2.8, // grow much larger relative to initial font-size
+                        ease: 'none'
+                    });
+                });
+    </script>
+    
+</body>
+</html>
